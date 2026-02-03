@@ -37,21 +37,40 @@ This ensures the model is **decision-ready**, not just predictive.
 
 ---
 
-## 📂 Project Structure
+## 🏗️ Project Architecture
 
+```text
 market-mix-modelling/
 │
 ├── app/
-│ └── streamlit_app.py # Interactive dashboard
+│   └── streamlit_app.py        # Interactive Streamlit dashboard
 │
 ├── src/
-│ ├── features/ # Adstock, saturation, seasonality
-│ ├── models/ # OLS and Ridge MMM models
-│ ├── analysis/ # Contributions, ROI, scenarios
-│ └── visualization/ # Plot utilities
+│   ├── features/
+│   │   ├── adstock.py          # Adstock transformations
+│   │   ├── saturation.py       # Diminishing returns modeling
+│   │   └── seasonality.py      # Trend & seasonal features
+│   │
+│   ├── models/
+│   │   ├── ols_mmm.py          # Baseline OLS MMM
+│   │   └── ridge_mmm.py        # Regularized MMM model
+│   │
+│   ├── analysis/
+│   │   ├── contributions.py   # Channel contribution analysis
+│   │   ├── roi.py              # ROI & efficiency metrics
+│   │   └── scenarios.py        # Budget allocation insights
+│   │
+│   └── visualization/
+│       └── plots.py            # Reusable plotting utilities
 │
-├── notebooks/ # Exploration & validation
-├── reports/ # Figures, tables, case study
+├── notebooks/
+│   ├── data_exploration.ipynb
+│   └── model_validation.ipynb
+│
+├── reports/
+│   ├── figures/
+│   └── case_study.md
+│
 ├── requirements.txt
 └── README.md
 
